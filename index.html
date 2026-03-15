@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Talks Today</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .search-container {
+      margin-top: 1rem;
+    }
+
+    #search {
+      width: 80%;
+      max-width: 400px;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #schedule {
+      padding: 1rem;
+    }
+
+    .talk {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      padding: 1rem;
+    }
+
+    .talk-time {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .talk-title {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk-speakers {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk-categories {
+      margin-bottom: 0.5rem;
+    }
+
+    .talk-category {
+      display: inline-block;
+      background-color: #eee;
+      color: #333;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+    }
+
+    .talk-description {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tech Talks Today</h1>
+    <div class="search-container">
+      <input type="text" id="search" placeholder="Search by category...">
+    </div>
+  </header>
+  <main id="schedule">
+    <!-- Schedule will be dynamically generated here -->
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const schedule = document.getElementById('schedule');
+      const search = document.getElementById('search');
+      const talks = [
+        {
+          "title": "The Future of Artificial Intelligence",
+          "speakers": ["Dr. Evelyn Reed"],
+          "categories": ["AI", "Machine Learning"],
+          "duration": 60,
+          "description": "A deep dive into the latest advancements in AI and what we can expect in the coming years."
+        },
+        {
+          "title": "Building Scalable Web Applications",
+          "speakers": ["John Smith", "Jane Doe"],
+          "categories": ["Web Development", "Node.js"],
+          "duration": 60,
+          "description": "Learn the best practices for building web applications that can handle millions of users."
+        },
+        {
+          "title": "Cybersecurity in a Connected World",
+          "speakers": ["Dr. Alex Chen"],
+          "categories": ["Cybersecurity"],
+          "duration": 60,
+          "description": "An overview of the current cybersecurity landscape and how to protect yourself and your organization."
+        },
+        {
+          "title": "Lunch Break",
+          "speakers": [],
+          "categories": [],
+          "duration": 60,
+          "description": "Time to refuel and network with other attendees."
+        },
+        {
+          "title": "The Power of Quantum Computing",
+          "speakers": ["Dr. Maria Petrova"],
+          "categories": ["Quantum Computing", "Physics"],
+          "duration": 60,
+          "description": "An introduction to the mind-bending world of quantum computing and its potential applications."
+        },
+        {
+          "title": "Data Visualization for Impact",
+          "speakers": ["David Lee"],
+          "categories": ["Data Science", "Visualization"],
+          "duration": 60,
+          "description": "Learn how to create compelling data visualizations that tell a story and drive action."
+        },
+        {
+          "title": "The Ethics of AI",
+          "speakers": ["Professor Susan Wright"],
+          "categories": ["AI", "Ethics"],
+          "duration": 60,
+          "description": "A discussion on the ethical considerations of artificial intelligence and how we can ensure it is used for good."
+        }
+      ];
+
+      function displayTalks(talksToDisplay) {
+        schedule.innerHTML = '';
+        let currentTime = new Date('2024-01-01T10:00:00');
+
+        talksToDisplay.forEach(talk => {
+          const talkElement = document.createElement('div');
+          talkElement.classList.add('talk');
+
+          const startTime = new Date(currentTime);
+          const endTime = new Date(currentTime.getTime() + talk.duration * 60000);
+
+          const timeString = `${startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+
+          talkElement.innerHTML = `
+            <div class="talk-time">${timeString}</div>
+            <div class="talk-title">${talk.title}</div>
+            <div class="talk-speakers">${talk.speakers.join(', ')}</div>
+            <div class="talk-categories">${talk.categories.map(c => `<span class="talk-category">${c}</span>`).join('')}</div>
+            <div class="talk-description">${talk.description}</div>
+          `;
+          schedule.appendChild(talkElement);
+
+          currentTime = new Date(endTime.getTime() + 10 * 60000); // 10 minute break
+        });
+      }
+
+      displayTalks(talks);
+
+      search.addEventListener('input', e => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredTalks = talks.filter(talk => {
+          return talk.title.toLowerCase().includes(searchTerm) ||
+                 talk.speakers.join(', ').toLowerCase().includes(searchTerm) ||
+                 talk.categories.join(', ').toLowerCase().includes(searchTerm);
+        });
+        displayTalks(filteredTalks);
+      });
+    });
+  </script>
+</body>
+</html>
